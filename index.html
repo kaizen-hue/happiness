@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>I'm Sorry — A Message for You</title>
+  <style>
+    :root {
+      --bg: #fff5f8;
+      --card: #fff0f6;
+      --accent: #ff6b9a;
+      --muted: #5a3840;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      background: linear-gradient(180deg, #fffafc, #fff2f6);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      padding: 20px;
+      position: relative;
+    }
+    .card {
+      width: 100%;
+      max-width: 720px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(255, 245, 249, 0.95));
+      border-radius: 14px;
+      box-shadow: 0 10px 40px rgba(90, 56, 64, 0.08);
+      padding: 22px;
+      z-index: 2;
+      position: relative;
+    }
+    h1 {
+      margin: 0 0 8px 0;
+      color: var(--muted);
+      font-size: 22px;
+      text-align: center;
+    }
+    p.sub {
+      margin: 0 0 18px 0;
+      color: #7a4a53;
+      text-align: center;
+    }
+    .message {
+      background: white;
+      padding: 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(90, 56, 64, 0.06);
+      color: #4b2b33;
+      line-height: 1.5;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      justify-content: center;
+    }
+    button {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 0;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .btn-copy {
+      background: transparent;
+      border: 1px solid rgba(90, 56, 64, 0.08);
+      color: var(--muted);
+    }
+    .btn-share {
+      background: linear-gradient(90deg, var(--accent), #ff8fb3);
+      color: white;
+    }
+    .note {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #7a515f;
+      text-align: center;
+    }
+    .heart {
+      font-size: 28px;
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+    footer {
+      margin-top: 16px;
+      font-size: 13px;
+      color: #9a6a72;
+      text-align: center;
+    }
+
+    /* Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 20px;
+    }
+    .gallery img {
+      width: 100%;
+      aspect-ratio: 1/1;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+    }
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Falling picture style */
+    .falling {
+      position: absolute;
+      top: -100px;
+      width: 40px;
+      height: 40px;
+      opacity: 0.8;
+      animation: fall linear infinite;
+      z-index: 1;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Can we be okay?</h1>
+    <p class="sub"></p>
+
+    <div class="message" id="messageBox">
+      <strong>Hey babe,</strong>
+      <br><br>
+      I know things haven’t been okay between us, I’ve been thinking about everything about us and I just miss you. I miss our talks.
+      <br><br>
+      I’m not here to argue or prove who’s right or wrong. I just want us to be okay again. You’re too important to me to let a fight keep us apart. I’m really sorry. I never meant to make you feel that way.
+      <br><br>
+      Can we please talk? I just want to fix this… together. I still care about you so much more than my pride, more than the fight, more than anything else.
+      <br><br>
+      With all my love,<br>
+      <em id="signature"></em>
+    </div>
+
+    <!-- 16 Photo slots -->
+    <div class="gallery">
+      <img src="1.jpg" alt="Photo 1">
+      <img src="2.jpg" alt="Photo 2">
+      <img src="3.jpg" alt="Photo 3">
+      <img src="4.jpg" alt="Photo 4">
+      <img src="5.jpg" alt="Photo 5">
+      <img src="6.jpg" alt="Photo 6">
+      <img src="7.jpg" alt="Photo 7">
+      <img src="8.jpg" alt="Photo 8">
+      <img src="9.jpg" alt="Photo 9">
+      <img src="10.jpg" alt="Photo 10">
+      <img src="11.jpg" alt="Photo 11">
+      <img src="12.jpg" alt="Photo 12">
+      <img src="13.jpg" alt="Photo 13">
+      <img src="14.jpg" alt="Photo 14">
+      <img src="15.jpg" alt="Photo 15">
+      <img src="16.jpg" alt="Photo 16">
+    </div>
+
+    <div class="controls">
+      <button class="btn-copy" id="editBtn"></button>
+      <button class="btn-share" id="copyBtn"></button>
+    </div>
+
+    <p class="note"> <strong></strong>  <em></em> .</p>
+
+    <footer>Made with care <span class="heart">💌</span></footer>
+  </div>
+
+  <!-- Falling images -->
+  <script>
+    const signature = document.getElementById('signature');
+    const editBtn = document.getElementById('editBtn');
+    const copyBtn = document.getElementById('copyBtn');
+
+    editBtn.addEventListener('click', ()=>{
+      const name = prompt('Enter your name to replace [Your Name]:', '');
+      if(name !== null){
+        signature.textContent = name || '[Your Name]';
+      }
+    });
+
+    copyBtn.addEventListener('click', async ()=>{
+      const text = messageBox.innerText.replace('\\u200B','');
+      try{
+        await navigator.clipboard.writeText(text);
+        copyBtn.textContent = 'Copied ✓';
+        setTimeout(()=> copyBtn.textContent = 'Copy Message', 1600);
+      }catch(e){
+        alert('Could not copy automatically — select the message and copy manually.');
+      }
+    });
+
+    // Falling picture animation
+    const pictureUrl = "1.jpg"; // You can replace this with a heart or flower image
+    const total = 15;
+
+    for (let i = 0; i < total; i++) {
+      const img = document.createElement("img");
+      img.src = pictureUrl;
+      img.classList.add("falling");
+      img.style.left = Math.random() * 100 + "vw";
+      img.style.animationDuration = 5 + Math.random() * 5 + "s";
+      img.style.animationDelay = Math.random() * 5 + "s";
+      document.body.appendChild(img);
+    }
+  </script>
+</body>
+</html>
